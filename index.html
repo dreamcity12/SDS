@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BT Store | المتجر الرقمي الأفضل للخوادم والحماية</title>
+    <meta name="description" content="متجر BT Store يقدم أفضل حلول الخوادم، حماية فايف إم، بوتات دسكورد، وسكربتات بأعلى جودة">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f33;
+            --secondary: #00a8ff;
+            --accent: #ff3e6d;
+            --dark: #0a0a1a;
+            --light: #f8f9fa;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* تأثير الجسيمات الخلفية */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: var(--primary);
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 2px 20px rgba(0, 168, 255, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .top-bar .close-notice {
+            position: absolute;
+            left: 15px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .top-bar .close-notice:hover {
+            opacity: 1;
+        }
+
+        /* التنقل */
+        nav {
+            background: rgba(15, 15, 51, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            margin-left: 10px;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-right: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            font-size: 15px;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 168, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 168, 255, 0.6);
+            background: #0088cc;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 62, 109, 0.4);
+        }
+
+        .btn-accent:hover {
+            background: #e0356d;
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-3px);
+        }
+
+        /* قائمة المستخدم */
+        .user-menu {
+            position: relative;
+            margin-right: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(15, 15, 51, 0.95);
+            border-radius: 8px;
+            padding: 10px 0;
+            min-width: 200px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .user-menu:hover .user-dropdown {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .user-dropdown a:hover {
+            background: rgba(0,168,255,0.2);
+            padding-right: 25px;
+        }
+
+        .user-dropdown i {
+            width: 20px;
+            text-align: center;
+            margin-left: 10px;
+            font-size: 14px;
+        }
+
+        /* نظام تسجيل الدخول */
+        .auth-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .auth-box {
+            background: var(--dark);
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(0,168,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        .close-auth {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .close-auth:hover {
+            color: var(--accent);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .auth-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            color: rgba(255,255,255,0.7);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--secondary);
+        }
+
+        .auth-tab.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -1px;
+            left: 0;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .auth-form .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.2);
+        }
+
+        .auth-form button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* الهيرو */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* قسم المنتجات */
+        .products-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            bottom: -10px;
+            left: 25%;
+            border-radius: 3px;
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 168, 255, 0.3);
+            border-color: rgba(0, 168, 255, 0.3);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--secondary);
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .product-price span {
+            font-size: 1rem;
+            opacity: 0.7;
+            text-decoration: line-through;
+            margin-right: 5px;
+        }
+
+        /* قسم المميزات */
+        .features-section {
+            padding: 100px 0;
+            background: rgba(0, 168, 255, 0.03);
+            position: relative;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-card:hover {
+            background: rgba(0, 168, 255, 0.05);
+            transform: translateY(-5px);
+            border-color: rgba(0, 168, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* قسم الديسكورد */
+        .discord-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #5865F2, #3a45a5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .discord-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .discord-container p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #5865F2;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .discord-btn:hover {
+            background: #4752c4;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .discord-btn i {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+
+        .discord-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        /* قسم الدفع */
+        .checkout-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .checkout-box {
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid rgba(0,168,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .checkout-header h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .close-checkout {
+            font-size: 24px;
+            cursor: pointer;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .close-checkout:hover {
+            color: var(--accent);
+        }
+
+        .checkout-product {
+            display: flex;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .checkout-product-image {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+
+        .checkout-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .checkout-product-details {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        .checkout-product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .checkout-product-price {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .payment-methods {
+            margin: 30px 0;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .payment-method:hover {
+            background: rgba(0,168,255,0.1);
+        }
+
+        .payment-method.active {
+            border-color: var(--secondary);
+            background: rgba(0,168,255,0.1);
+        }
+
+        .payment-method input {
+            margin-left: 10px;
+        }
+
+        .payment-method-label {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .payment-method-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+        }
+
+        .payment-method-icon img {
+            max-width: 30px;
+            max-height: 30px;
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* الفوتر */
+        footer {
+            background: rgba(10, 10, 26, 0.95);
+            padding: 80px 0 30px;
+            position: relative;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: white;
+        }
+
+        .footer-links h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-right: 5px;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 50px;
+            color: white;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* تأثيرات الحركة */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .auth-box {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+
+            .checkout-box {
+                padding: 20px;
+                margin: 0 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .product-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .product-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div class="auth-section" id="authSection">
+        <div class="auth-box">
+            <div class="close-auth" id="closeAuth">&times;</div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">تسجيل الدخول</div>
+                <div class="auth-tab" data-tab="register">إنشاء حساب</div>
+            </div>
+
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">اسم المستخدم أو البريد الإلكتروني</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+                <div class="auth-footer">
+                    نسيت كلمة المرور؟ <a href="#" id="forgotPassword">إعادة تعيين</a>
+                </div>
+            </form>
+
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">اسم المستخدم</label>
+                    <input type="text" id="registerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">البريد الإلكتروني</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">كلمة المرور</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-accent">إنشاء حساب</button>
+                <div class="auth-footer">
+                    لديك حساب بالفعل؟ <a href="#" id="switchToLogin">تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="checkout-section" id="checkoutSection">
+        <div class="checkout-box">
+            <div class="checkout-header">
+                <h3>تأكيد الطلب</h3>
+                <div class="close-checkout" id="closeCheckout">&times;</div>
+            </div>
+
+            <div class="checkout-product" id="checkoutProduct">
+                <div class="checkout-product-image">
+                    <img src="" alt="Product Image" id="checkoutProductImage">
+                </div>
+                <div class="checkout-product-details">
+                    <h4 class="checkout-product-title" id="checkoutProductTitle"></h4>
+                    <div class="checkout-product-price" id="checkoutProductPrice"></div>
+                </div>
+            </div>
+            
+            <div class="checkout-total">
+                <span>المجموع:</span>
+                <span id="checkoutTotalPrice"></span>
+            </div>
+
+            <button class="btn btn-success" id="confirmPayment" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i> إرسال الطلب
+            </button>
+        </div>
+    </div>
+
+    <div class="top-bar" id="topBar">
+        <span class="close-notice" id="closeNotice">&times;</span>
+        🚀 عرض خاص: خصم 20% على جميع الخوادم لهذا الأسبوع فقط!
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                BT Store <i class="fas fa-server"></i>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#products" class="nav-link">المنتجات</a></li>
+                <li><a href="#features" class="nav-link">المميزات</a></li>
+                <li><a href="#discord" class="nav-link">مجتمعنا</a></li>
+                <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline" id="loginBtn">تسجيل الدخول</a>
+                <a href="#" class="btn btn-primary" id="registerBtn">إنشاء حساب</a>
+
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div class="user-dropdown">
+                        <a href="#"><i class="fas fa-user"></i> الحساب</a>
+                        <a href="#"><i class="fas fa-shopping-cart"></i> الطلبات</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>أقوى الخوادم والحلول الرقمية في مكان واحد</h1>
+            <p>BT Store يوفر لك أفضل الخوادم بمواصفات عالية الجودة، مع حماية فايف إم متكاملة وبوتات دسكورد مخصصة لاحتياجاتك.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> تصفح المنتجات
+                </a>
+                <a href="https://discord.gg/XtNcvEmj" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-discord"></i> انضم لسيرفر الديسكورد
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2>منتجاتنا المميزة</h2>
+            <p>اكتشف مجموعة منتجاتنا الرقمية عالية الجودة المصممة خصيصًا لاحتياجاتك</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card floating" style="animation-delay: 0s;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="خادم خاص">
+                    <span class="product-badge">الأكثر مبيعًا</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">خوادم</span>
+                    <h3 class="product-title">خادم خاص بمواصفات عالية</h3>
+                    <p class="product-description">خادم بمواصفات قوية مع سرعة اتصال 1Gbps وحماية DDoS متكاملة.</p>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span>120 ريال</span>
+                            89 ريال/شهر
+                        </div>
+                        <button class="btn btn-primary btn-buy" data-id="1" data-name="خادم خاص بمواصفات عالية" data-price="89" data-image="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card floating" style="animation-delay: 0.2s;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="حماية فايف إم">
+                    <span class="product-badge">جديد</span>
+                </div>
+                <div class="product-content">
+                    <span class="product-category">الحماية</span>
+                    <h3 class="product-title">حماية فايف إم متكاملة</h3>
+                    <p class="product-description">حماية شاملة لخوادمك من جميع أنواع الهجمات مع مراقبة 24/7.</p>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span>60 ريال</span>
+                            45 ريال/شهر
+                        </div>
+                        <button class="btn btn-primary btn-buy" data-id="2" data-name="حماية فايف إم متكاملة" data-price="45" data-image="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card floating" style="animation-delay: 0.4s;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=765&q=80" alt="بوت دسكورد">
+                </div>
+                <div class="product-content">
+                    <span class="product-category">دسكورد</span>
+                    <h3 class="product-title">بوت دسكورد مخصص</h3>
+                    <p class="product-description">بوت دسكورد مخصص بجميع الميزات التي تحتاجها لإدارة سيرفرك.</p>
+                    <div class="product-footer">
+                        <div class="product-price">150 ريال</div>
+                        <button class="btn btn-primary btn-buy" data-id="3" data-name="بوت دسكورد مخصص" data-price="150" data-image="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=765&q=80">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>لماذا تختار BT Store؟</h2>
+                <p>نقدم لك تجربة فريدة مع العديد من المميزات التي تجعلنا الأفضل في السوق</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">حماية متكاملة</h3>
+                    <p class="feature-description">أنظمة حماية متقدمة ضد جميع أنواع الهجمات مع تحديثات مستمرة لضمان أمان بياناتك.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">أداء فائق</h3>
+                    <p class="feature-description">خوادمنا تعمل بأحدث المعالجات وذاكرة عالية السرعة لتقديم أفضل أداء ممكن.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">دعم فني 24/7</h3>
+                    <p class="feature-description">فريق دعم فني متاح على مدار الساعة لمساعدتك في حل أي مشكلة تواجهك.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3 class="feature-title">تخصيص كامل</h3>
+                    <p class="feature-description">إمكانية تخصيص جميع منتجاتنا حسب احتياجاتك الخاصة والمتطلبات الفريدة.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="feature-title">مراقبة مستمرة</h3>
+                    <p class="feature-description">أنظمة مراقبة متقدمة تتابع أداء خوادمك وتنبهك لأي مشاكل محتملة.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="feature-title">أسعار تنافسية</h3>
+                    <p class="feature-description">نقدم أفضل الأسعار في السوق مع ضمان الجودة العالية والموثوقية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="discord-section" id="discord">
+        <div class="discord-container">
+            <h2>انضم إلى مجتمعنا على الديسكورد</h2>
+            <p>احصل على دعم فوري، تحديثات حصرية، وعروض خاصة لأعضاء السيرفر</p>
+            <a href="https://discord.gg/XtNcvEmj" class="discord-btn" target="_blank">
+                <i class="fab fa-discord"></i> انضم إلى سيرفرنا
+            </a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-about">
+                <a href="#" class="footer-logo">BT Store</a>
+                <p>المتجر الرقمي الأفضل لجميع احتياجاتك من الخوادم والحلول الأمنية والبرمجية.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://discord.gg/XtNcvEmj" target="_blank"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#discord">مجتمع الديسكورد</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>المنتجات</h3>
+                <ul>
+                    <li><a href="#">الخوادم</a></li>
+                    <li><a href="#">حماية فايف إم</a></li>
+                    <li><a href="#">بوتات دسكورد</a></li>
+                    <li><a href="#">السكربتات</a></li>
+                    <li><a href="#">الملفات</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h3>النشرة البريدية</h3>
+                <p>اشترك ليصلك كل جديد عن العروض والمنتجات.</p>
+                <input type="email" placeholder="بريدك الإلكتروني">
+                <button class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> اشترك الآن
+                </button>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2024 BT Store. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+    
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="script.js"></script>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر تجريبي</title>
+    <style>
+        /* الأنماط الأساسية */
+        body { font-family: 'Arial', sans-serif; background-color: #2f3136; color: #fff; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        .container { text-align: center; background: #3c3f46; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .btn { padding: 12px 25px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; border-radius: 8px; margin-top: 20px; transition: background-color 0.3s ease; }
+        .btn-buy { background-color: #5865f2; color: white; }
+        .btn-buy:hover { background-color: #454fbf; }
+        
+        /* واجهة الدفع (Modal) */
+        #checkoutSection { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000; }
+        .checkout-box { background: #3c3f46; padding: 30px; border-radius: 10px; text-align: center; max-width: 400px; width: 90%; }
+        .checkout-box h2 { margin-bottom: 20px; }
+        #confirmPayment { background-color: #28a745; color: white; }
+        #confirmPayment:hover { background-color: #218838; }
+        .close-btn { position: absolute; top: 10px; left: 10px; font-size: 24px; color: #aaa; cursor: pointer; }
+    </style>
+
+<form action="send.php" method="post" style="max-width:400px; margin:auto; padding:20px; border:1px solid #ccc; border-radius:10px;">
+  <input type="text" name="name" placeholder="اسمك" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+  <input type="email" name="email" placeholder="الإيميل" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+  <input type="text" name="product" placeholder="اسم المنتج" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+  <button type="submit" style="width:100%; padding:10px; background:#4CAF50; color:white; border:none; border-radius:5px; font-size:16px;">إرسال الطلب</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
